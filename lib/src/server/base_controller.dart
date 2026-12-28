@@ -3,7 +3,7 @@ import 'package:json_api/document.dart';
 import 'package:json_api/routing.dart';
 import 'package:json_api/server.dart';
 
-base class BaseController({
+class BaseController({
   final Future<Response> Function() defaultResponse = _throwUnimplementedError,
 }) implements Controller {
   @override
