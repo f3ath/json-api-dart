@@ -42,6 +42,35 @@ void main() {
       await client.addMany(post.type, post.id, 'comments', [comment.toIdentifier()]);
     });
 
+    test('An absent include parameter omits included', () async {
+      final response = await client.fetchResource(post.type, post.id);
+      expect(response.rawResponse.document, isNot(contains('included')));
+    });
+
+    test('An empty include parameter returns an empty included array', () async {
+      final response = await client.fetchCollection(
+        'posts',
+        query: [
+          Query({
+            'include': [''],
+          }),
+        ],
+      );
+      expect(response.rawResponse.document, containsPair('included', []));
+    });
+
+    test('Relationship inclusion starts at the parent resource', () async {
+      final response = await client.fetchToMany(
+        post.type,
+        post.id,
+        'comments',
+        query: [
+          Include(['comments.author']),
+        ],
+      );
+      expect(response.included.map((r) => r.id), [comment.id, bob.id]);
+    });
+
     test('Fetch a complex resource', () async {
       final response = await client.fetchCollection(
         'posts',
@@ -116,6 +145,7 @@ void main() {
           )
           .then((r) {
             expect(r.resource.one('author'), isEmpty);
+            expect(r.rawResponse.document, containsPair('included', []));
           });
     });
 

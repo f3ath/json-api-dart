@@ -51,14 +51,27 @@ class OutboundDataDocument extends OutboundDocument {
   /// Links related to the primary data.
   final links = <String, Link>{};
 
-  /// A list of included resources.
-  final included = <Resource>[];
-
   @override
   Map<String, Object?> toJson() => {
     'data': data,
     if (links.isNotEmpty) 'links': links,
-    if (included.isNotEmpty) 'included': included,
     if (meta.isNotEmpty) 'meta': meta,
   };
+}
+
+/// A response that always serializes [included], even when it is empty.
+class CompoundDocument extends OutboundDataDocument {
+  new resource(super.data) : super.resource();
+
+  new collection(super.collection) : super.collection();
+
+  new one(super.one) : super.one();
+
+  new many(super.many) : super.many();
+
+  /// A list of included resources.
+  final included = <Resource>[];
+
+  @override
+  Map<String, Object?> toJson() => super.toJson()..['included'] = included;
 }

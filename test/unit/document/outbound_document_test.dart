@@ -34,6 +34,27 @@ void main() {
     });
   });
 
+  group('CompoundDocument', () {
+    test('resource with no included resources', () {
+      expect(toObject(CompoundDocument.resource(Resource('books', '1'))), {
+        'data': {'type': 'books', 'id': '1'},
+        'included': [],
+      });
+    });
+
+    test('empty collection', () {
+      expect(toObject(CompoundDocument.collection([])), {'data': [], 'included': []});
+    });
+
+    test('empty to-one relationship', () {
+      expect(toObject(CompoundDocument.one(ToOne.empty())), {'data': null, 'included': []});
+    });
+
+    test('empty to-many relationship', () {
+      expect(toObject(CompoundDocument.many(ToMany([]))), {'data': [], 'included': []});
+    });
+  });
+
   group('Data', () {
     final book = Resource('books', '1');
     final author = Resource('people', '2');
@@ -46,7 +67,7 @@ void main() {
       test('full', () {
         expect(
           toObject(
-            OutboundDataDocument.resource(book)
+            CompoundDocument.resource(book)
               ..meta['foo'] = 42
               ..included.add(author)
               ..links['self'] = Link(Uri.parse('/books/1')),
@@ -70,7 +91,7 @@ void main() {
       test('full', () {
         expect(
           toObject(
-            OutboundDataDocument.collection([book])
+            CompoundDocument.collection([book])
               ..meta['foo'] = 42
               ..included.add(author)
               ..links['self'] = Link(Uri.parse('/books/1')),
@@ -96,7 +117,7 @@ void main() {
       test('full', () {
         expect(
           toObject(
-            OutboundDataDocument.one(
+            CompoundDocument.one(
               ToOne(book.toIdentifier())
                 ..meta['foo'] = 42
                 ..links['self'] = Link(Uri.parse('/books/1')),
@@ -121,7 +142,7 @@ void main() {
       test('full', () {
         expect(
           toObject(
-            OutboundDataDocument.many(
+            CompoundDocument.many(
               ToMany([book.toIdentifier()])
                 ..meta['foo'] = 42
                 ..links['self'] = Link(Uri.parse('/books/1')),
