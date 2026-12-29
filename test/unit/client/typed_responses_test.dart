@@ -1,6 +1,5 @@
 import 'package:http_interop/http_interop.dart' as i;
 import 'package:json_api/client.dart';
-import 'package:json_api/src/client/response.dart';
 import 'package:test/expect.dart';
 import 'package:test/scaffolding.dart';
 

@@ -40,4 +40,3 @@ class const Client(final i.Handler _handler, {final PayloadCodec _codec = const 
     return null;
   }
 }
-
