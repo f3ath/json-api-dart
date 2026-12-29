@@ -23,6 +23,7 @@
 /// The [RoutingClient] should be your default choice.
 library;
 
+export 'package:json_api/src/client/bearer_auth.dart';
 export 'package:json_api/src/client/client.dart';
 export 'package:json_api/src/client/request.dart';
 export 'package:json_api/src/client/response.dart';
